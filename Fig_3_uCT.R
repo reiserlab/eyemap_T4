@@ -1,4 +1,4 @@
-# re-run Figure_0 after this script
+ # re-run Figure_0 after this script
 
 # set up Mollweide projection
 ucl_rot_tp <- cart2sphZ(ucl_rot_2eye)[,2:3] %>%
@@ -11,6 +11,10 @@ ucl_rot_Mo2 <- Mollweide(ucl_rot_tp)
 ucl_rot_Mo2 <- cbind(ucl_rot_Mo2, 1)
 ucl_rot_Mo2[!ind_left_cone, 3] <- 2 # left == 1, right == 2
 colnames(ucl_rot_Mo2) <- c('xM', 'yM', 'left')
+
+write_csv(data.frame(ucl_rot_tp), 'both_eyes_sphere.csv')
+write_csv(data.frame(ucl_rot_Mo2), 'both_eyes_moll.csv')
+write_csv(data.frame(ucl_rot_2eye), 'both_eyes_cart.csv')
 
 # ED Fig.4D, Mollweide projection of 2 eyes --------------------------------
 
